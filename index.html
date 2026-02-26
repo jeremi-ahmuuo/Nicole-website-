@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicole 😁 boutique · refined AI · live order status chart</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js 3 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <!-- Chart.js datalabels plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #fbf3ed;
+            display: flex;
+            justify-content: center;
+            padding: 1.8rem 1.2rem;
+        }
+
+        .boutique-wrapper {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .logo-motto-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: #ffffffd9;
+            backdrop-filter: blur(6px);
+            border-radius: 80px;
+            padding: 0.9rem 2rem 0.9rem 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 30px -10px #ccb6a8;
+            border: 2px solid #f7d9ca;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-mark {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, #b9866f, #a45d42);
+            border-radius: 35% 65% 70% 30% / 44% 30% 70% 56%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 18px -6px #a3624880;
+            border: 3px solid #fce4d6;
+            transform: rotate(-2deg);
+        }
+
+        .logo-mark i {
+            font-size: 2.6rem;
+            color: #fff9e6;
+            filter: drop-shadow(2px 4px 4px #633b2a);
+            transform: rotate(2deg);
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            background: linear-gradient(130deg, #5d3a2c, #ac5f43);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+        .logo-text span {
+            font-size: 1.8rem;
+            background: none;
+            -webkit-text-fill-color: #b35f41;
+        }
+
+        .motto-badge {
+            background: #f2e1d6;
+            border-radius: 60px;
+            padding: 0.6rem 1.8rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #3b2b23;
+            border-left: 6px solid #b5644a;
+            box-shadow: inset 0 1px 4px #ffe1cf;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .motto-badge i {
+            color: #b5644a;
+            font-size: 1.8rem;
+        }
+
+        .motto-badge .motto-text {
+            font-style: italic;
+            font-weight: 600;
+            color: #512e20;
+        }
+
+        .hero-panel {
+            background: linear-gradient(128deg, #fceae3 0%, #fff3e9 100%);
+            border-radius: 40px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 30px -10px rgba(100, 60, 40, 0.15);
+            border: 1px solid #fff3ea;
+        }
+
+        .contact-mini-card {
+            background: white;
+            border-radius: 36px;
+            padding: 1.3rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 6px 14px #e3cec1;
+            border: 1px solid #ffe7db;
+            margin-top: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fdf8f4;
+            padding: 0.5rem 1.3rem;
+            border-radius: 40px;
+            transition: 0.1s;
+        }
+
+        .contact-item a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+            font-weight: 500;
+        }
+
+        .contact-item i { font-size: 1.4rem; width: 1.8rem; }
+        .fa-whatsapp { color: #25D366; }
+        .fa-instagram { color: #d14b7a; }
+        .fa-facebook { color: #1877f2; }
+        .fa-envelope { color: #b5644a; }
+        .fa-phone-alt { color: #21774b; }
+
+        /* ========== CHARTS GRID ========== */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 32px;
+            padding: 1.2rem 0.8rem 0.8rem 0.8rem;
+            box-shadow: 0 18px 28px -10px #ad8a78;
+            border: 1px solid #f2cfbc;
+        }
+
+        .chart-card h4 {
+            font-size: 1.2rem;
+            color: #682f1f;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 2px dotted #eccbb8;
+            padding-bottom: 0.3rem;
+            padding-left: 0.3rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 180px;
+            width: 100%;
+            margin-top: 0.2rem;
+        }
+
+        /* AI Assistant */
+        .ai-assistant {
+            background: #fffaf6;
+            border-radius: 50px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 2px solid #f1c3a8;
+            box-shadow: 0 16px 30px #e7cfbf;
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ai-header i {
+            font-size: 2.5rem;
+            color: #b5644a;
+            background: #ffeede;
+            padding: 0.8rem;
+            border-radius: 50%;
+        }
+
+        .ai-header h3 {
+            font-size: 1.8rem;
+            color: #4b3027;
+        }
+
+        .chat-container {
+            background: white;
+            border-radius: 36px;
+            padding: 1.5rem;
+            box-shadow: inset 0 2px 8px #f3d9cc;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+
+        .chat-message {
+            margin: 0.8rem 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bot-message {
+            align-items: flex-start;
+        }
+
+        .user-message {
+            align-items: flex-end;
+        }
+
+        .bubble {
+            max-width: 80%;
+            padding: 0.8rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .bot-message .bubble {
+            background: #f7ede6;
+            border: 1px solid #e3b7a4;
+            color: #3d2a1f;
+        }
+
+        .user-message .bubble {
+            background: #b5644a;
+            color: white;
+            border: 1px solid #9f503b;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid #f6d2bf;
+            border-radius: 60px;
+            font-size: 1rem;
+            outline: none;
+            background: white;
+        }
+
+        .chat-input-area button {
+            background: #b5644a;
+            border: none;
+            color: white;
+            padding: 0 2rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .chat-input-area button:hover {
+            background: #9c4f38;
+        }
+
+        /* Category chips clickable */
+        .category-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1.8rem 0 2rem;
+        }
+
+        .cat-chip {
+            background: white;
+            border-radius: 60px;
+            padding: 0.6rem 1.5rem;
+            border: 1px solid #f5d9cb;
+            color: #432b25;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .cat-chip i { margin-right: 8px; color: #b5644a; }
+        .cat-chip:hover {
+            background: #fceae3;
+            transform: scale(1.02);
+        }
+
+        .offer-section {
+            background: #fff9f4;
+            border-radius: 50px;
+            padding: 2rem 2rem 1.5rem 2rem;
+            margin: 2rem 0;
+            border: 2px solid #fadac8;
+            box-shadow: 0 16px 30px #e7cfbf;
+        }
+
+        .offer-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #3d2a20;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .offer-title i {
+            color: #b5644a;
+            font-size: 2.5rem;
+        }
+
+        .inquiry-note {
+            background: #ffeede;
+            border-radius: 60px;
+            padding: 0.8rem 2rem;
+            margin-bottom: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 500;
+            border: 1px dashed #b5644a;
+        }
+        .inquiry-note i {
+            color: #25D366;
+            font-size: 1.6rem;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 36px;
+            padding: 1.5rem 1.2rem 1.2rem 1.2rem;
+            box-shadow: 0 18px 28px -12px #ad8a78;
+            border: 1px solid #f2cfbc;
+            transition: 0.1s;
+            scroll-margin-top: 20px;
+        }
+        .category-card:hover {
+            transform: scale(1.01);
+            border-color: #b9866a;
+        }
+
+        .category-card h3 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #682f1f;
+            border-bottom: 4px dotted #eccbb8;
+            padding-bottom: 0.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .category-card h3 i {
+            font-size: 1.8rem;
+            color: #b5644a;
+        }
+
+        .subcategory {
+            margin: 1rem 0 0.8rem 0;
+        }
+        .subcategory h4 {
+            font-weight: 650;
+            color: #89583f;
+            margin-bottom: 0.3rem;
+            font-size: 1.2rem;
+            border-left: 6px solid #cf9d83;
+            padding-left: 10px;
+        }
+        .subcategory ul {
+            list-style-type: none;
+            padding-left: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.8rem;
+        }
+        .subcategory li {
+            background: #f7ede6;
+            border-radius: 30px;
+            padding: 0.2rem 1rem;
+            font-size: 0.9rem;
+            color: #543a2d;
+            border: 1px solid #eed7cb;
+            cursor: pointer;
+            transition: 0.1s;
+            position: relative;
+        }
+        .subcategory li i {
+            margin-right: 4px;
+            font-size: 0.75rem;
+            color: #aa623f;
+        }
+        .subcategory li:hover {
+            background: #e6d5c9;
+            border-color: #b5644a;
+            transform: scale(1.02);
+        }
+
+        .delivery-showcase {
+            background: #fffbf5;
+            border-radius: 30px;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border: 2px solid #f1c3a8;
+        }
+
+        .county-selector-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .county-dropdown {
+            background: white;
+            border: 2px solid #dbb9a6;
+            border-radius: 60px;
+            padding: 0.7rem 2rem 0.7rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #34231c;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .delivery-fee-display {
+            background: #e9dbd1;
+            border-radius: 40px;
+            padding: 0.5rem 1.8rem;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #124532;
+        }
+
+        .countrywide-tag {
+            background: #1f4d3e;
+            color: white;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+        }
+
+        .tracker-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 2rem 0 1.2rem;
+        }
+        .tracker-title h2 { font-size: 1.9rem; color: #31221d; }
+
+        .order-grid {
+            background: white;
+            border-radius: 40px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 28px 48px #e2cfc0;
+            border: 1px solid #fbe7db;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1600px;
+        }
+
+        th {
+            text-align: left;
+            padding: 1.1rem 0.8rem;
+            font-weight: 600;
+            color: #6f4e40;
+            border-bottom: 3px solid #f4dad0;
+        }
+
+        td {
+            padding: 1.2rem 0.8rem;
+            border-bottom: 1px solid #fce6db;
+            color: #2f373b;
+        }
+
+        .order-id { font-weight: 700; color: #aa573c; }
+        .status-badge {
+            padding: 0.35rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-delivered { background: #dff0e4; color: #1a6e4b; }
+        .status-transit { background: #fee9d4; color: #b85b26; }
+        .status-pending { background: #ffe1d6; color: #b33f2a; }
+
+        .payment-method-badge {
+            background: #f2e3db;
+            border-radius: 30px;
+            padding: 0.2rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-block;
+            color: #5f3c2b;
+        }
+
+        .payment-track { display: flex; align-items: center; gap: 8px; }
+        .amount { font-weight: 700; color: #164a3a; }
+
+        .action-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+        .icon-btn {
+            background: none;
+            border: 1px solid #e0c6b8;
+            border-radius: 30px;
+            padding: 0.4rem 1rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #4d3a32;
+        }
+        .icon-btn:hover { background: #b5644a; border-color: #b5644a; color: white; }
+        .delete-btn { border-color: #e0a18b; color: #b1573a; }
+        .delete-btn:hover { background: #b33f2a; border-color: #b33f2a; color: white; }
+
+        .add-order {
+            margin-top: 2.5rem;
+            background: #fffbf7;
+            border-radius: 36px;
+            padding: 1.8rem 2rem;
+            border: 2px solid #f6d5c2;
+        }
+
+        .add-order h3 {
+            font-size: 1.6rem;
+            color: #4b3027;
+            margin-bottom: 1.2rem;
+        }
+
+        .add-row-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 140px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #7a5b4c;
+            margin-bottom: 4px;
+        }
+
+        .form-group input, .form-group select {
+            background: white;
+            border: 1.5px solid #f6d2bf;
+            border-radius: 30px;
+            padding: 0.75rem 1.2rem;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .discount-options {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            background: #faefe8;
+            border-radius: 40px;
+            padding: 0.8rem 1.8rem;
+            margin: 0.5rem 0 0 0;
+            width: 100%;
+            border: 1px solid #e3b7a4;
+        }
+
+        .discount-options label {
+            font-weight: 500;
+            color: #4b3027;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .discount-options input[type="radio"] {
+            accent-color: #b5644a;
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn {
+            background: #b5644a;
+            border: none;
+            color: white;
+            padding: 0.8rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .btn:hover {
+            background: #9c4f38;
+            transform: translateY(-2px);
+        }
+
+        /* Reviews section */
+        .reviews-section {
+            background: #fff9f4;
+            border-radius: 50px;
+            padding: 2rem;
+            margin: 2.5rem 0 1.5rem;
+            border: 2px solid #fadac8;
+            box-shadow: 0 16px 30px #e7cfbf;
+        }
+
+        .reviews-title {
+            font-size: 2rem;
+            color: #4b3027;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .review-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 0.8rem;
+            font-size: 2rem;
+            color: #e0b3a0;
+            cursor: pointer;
+        }
+        .rating-stars i:hover, .rating-stars i.active {
+            color: #b5644a;
+        }
+
+        .review-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #f6d2bf;
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            resize: vertical;
+        }
+
+        .submit-review {
+            align-self: flex-start;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 30px;
+            padding: 1.2rem;
+            margin-top: 1rem;
+            border: 1px solid #eed7cb;
+        }
+
+        .review-card p {
+            color: #4a372e;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #ffffffd9;
+            border-radius: 60px;
+            color: #5d4033;
+            font-weight: 500;
+            border: 2px solid #f7d9ca;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.3);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #fffcf9;
+            border-radius: 48px;
+            padding: 2.2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 40px 70px #9b6f5b50;
+            border: 4px solid #ffe1d0;
+        }
+        .modal-content h2 {
+            font-size: 2rem;
+            color: #4b3027;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px dotted #e3b7a4;
+            padding-bottom: 0.6rem;
+        }
+        .modal-details p { margin: 1rem 0; font-size: 1.2rem; }
+        .close-modal {
+            background: #b5644a;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 0.7rem 2rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            cursor: pointer;
+        }
+        .print-btn { background: #3f6852; margin-left: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="boutique-wrapper">
+        <!-- logo + motto -->
+        <div class="logo-motto-bar">
+            <div class="logo-container">
+                <div class="logo-mark"><i class="fas fa-tshirt"></i></div>
+                <div class="logo-text">NICOLE<span>😁</span></div>
+            </div>
+            <div class="motto-badge">
+                <i class="fas fa-quote-right"></i>
+                <span class="motto-text">“Style that delivers, everywhere”</span>
+            </div>
+        </div>
+
+        <!-- header contact -->
+        <div class="hero-panel">
+            <div class="contact-mini-card">
+                <div class="contact-item"><a href="https://wa.me/254748829439" target="_blank"><i class="fab fa-whatsapp"></i> <span>WhatsApp</span></a></div>
+                <div class="contact-item"><a href="https://instagram.com/wema_lcsm" target="_blank"><i class="fab fa-instagram"></i> <span>@wema_lcsm</span></a></div>
+                <div class="contact-item"><a href="https://www.facebook.com/profile.php?id=100087942460172" target="_blank"><i class="fab fa-facebook"></i> <span>Facebook</span></a></div>
+                <div class="contact-item"><a href="mailto:wemaodhiambo@gmail.com"><i class="fas fa-envelope"></i> <span>Gmail</span></a></div>
+                <div class="contact-item"><a href="tel:+254748829439"><i class="fas fa-phone-alt"></i> <span>0748 829439</span></a></div>
+                <div class="contact-item"><a href="https://maps.google.com/?q=Juja,Kenya" target="_blank"><i class="fas fa-map-pin"></i> <span>Juja, Kenya</span></a></div>
+                <div class="contact-item"><i class="fas fa-circle" style="color:#46967d;"></i><span>Open 24h</span></div>
+            </div>
+        </div>
+
+        <!-- ========== THREE CHARTS ========== -->
+        <div class="chart-grid">
+            <!-- Order status chart (live, 3 statuses) -->
+            <div class="chart-card">
+                <h4><i class="fas fa-truck"></i> Order status (live)</h4>
+                <div class="chart-container">
+                    <canvas id="orderStatusChart"></canvas>
+                </div>
+            </div>
+            <!-- Color popularity chart (static) -->
+            <div class="chart-card">
+                <h4><i class="fas fa-palette"></i> Most bought colors</h4>
+                <div class="chart-container">
+                    <canvas id="colorChart"></canvas>
+                </div>
+            </div>
+            <!-- Customer gender chart (static) -->
+            <div class="chart-card">
+                <h4><i class="fas fa-venus-mars"></i> Customers by gender</h4>
+                <div class="chart-container">
+                    <canvas id="genderChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== AI ASSISTANT (REFINED) ========== -->
+        <div class="ai-assistant">
+            <div class="ai-header">
+                <i class="fas fa-robot"></i>
+                <h3>AI Order Assistant · refined</h3>
+            </div>
+            <div class="chat-container" id="chatMessages">
+                <div class="chat-message bot-message">
+                    <div class="bubble">👋 Hi! Welcome to Nicole Boutique ❤️ “Style that delivers, everywhere” How may I help you today? Please tell me your name to start.</div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Type your reply..." onkeypress="if(event.key==='Enter') sendMessage()">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <!-- category chips -->
+        <div class="category-strip">
+            <span class="cat-chip" onclick="document.getElementById('men-card').scrollIntoView({behavior:'smooth'})"><i class="fas fa-user-tie"></i> Men</span>
+            <span class="cat-chip" onclick="document.getElementById('women-card').scrollIntoView({behavior:'smooth'})"><i class="fas fa-female"></i> Women</span>
+            <span class="cat-chip" onclick="document.getElementById('children-card').scrollIntoView({behavior:'smooth'})"><i class="fas fa-child"></i> Children</span>
+            <span class="cat-chip" onclick="document.getElementById('unisex-card').scrollIntoView({behavior:'smooth'})"><i class="fas fa-people-arrows"></i> Unisex</span>
+            <span class="cat-chip"><i class="fas fa-shoe-prints"></i> Shoes</span>
+            <span class="cat-chip"><i class="fas fa-socks"></i> Socks</span>
+        </div>
+
+        <!-- PRODUCT OFFERING -->
+        <div class="offer-section">
+            <div class="offer-title">
+                <i class="fas fa-tags"></i> 
+                <span>What we offer – tap any item to inquire</span>
+            </div>
+            <div class="inquiry-note">
+                <i class="fab fa-whatsapp"></i> Click on any product to ask for price, colors, and images via WhatsApp. Hover to see why it's a great choice!
+            </div>
+            <div class="category-grid">
+                <!-- MEN card -->
+                <div class="category-card" id="men-card">
+                    <h3><i class="fas fa-user-tie"></i> Men</h3>
+                    <div class="subcategory"><h4>👔 Clothes</h4><ul id="men-clothes-list"></ul></div>
+                    <div class="subcategory"><h4>👞 Shoes</h4><ul id="men-shoes-list"></ul></div>
+                    <div class="subcategory"><h4>🧦 Socks</h4><ul id="men-socks-list"></ul></div>
+                </div>
+                <!-- WOMEN card -->
+                <div class="category-card" id="women-card">
+                    <h3><i class="fas fa-female"></i> Women</h3>
+                    <div class="subcategory"><h4>👗 Clothes</h4><ul id="women-clothes-list"></ul></div>
+                    <div class="subcategory"><h4>👠 Shoes</h4><ul id="women-shoes-list"></ul></div>
+                    <div class="subcategory"><h4>🧦 Socks</h4><ul id="women-socks-list"></ul></div>
+                </div>
+                <!-- CHILDREN card -->
+                <div class="category-card" id="children-card">
+                    <h3><i class="fas fa-child"></i> Children</h3>
+                    <div class="subcategory"><h4>👕 Clothes</h4><ul id="kids-clothes-list"></ul></div>
+                    <div class="subcategory"><h4>👟 Shoes</h4><ul id="kids-shoes-list"></ul></div>
+                    <div class="subcategory"><h4>🧦 Socks</h4><ul id="kids-socks-list"></ul></div>
+                </div>
+                <!-- UNISEX card -->
+                <div class="category-card" id="unisex-card">
+                    <h3><i class="fas fa-people-arrows"></i> Unisex</h3>
+                    <div class="subcategory"><h4>👕 Clothes</h4><ul id="unisex-clothes-list"></ul></div>
+                    <div class="subcategory"><h4>👟 Shoes</h4><ul id="unisex-shoes-list"></ul></div>
+                    <div class="subcategory"><h4>🧦 Socks</h4><ul id="unisex-socks-list"></ul></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- delivery county selector -->
+        <div class="delivery-showcase">
+            <div class="county-selector-area">
+                <span style="font-weight: 600;"><i class="fas fa-map-marker-alt" style="color:#b5644a;"></i> Deliver to:</span>
+                <select id="countySelect" class="county-dropdown"></select>
+                <div class="delivery-fee-display" id="deliveryFeeDisplay">KES 0</div>
+            </div>
+            <div class="countrywide-tag"><i class="fas fa-truck"></i> 1 KES/km · Nairobi/Kiambu free · max 1000</div>
+        </div>
+
+        <!-- order tracker table -->
+        <div class="tracker-title">
+            <i class="fas fa-clipboard-list"></i>
+            <h2>📦 Order & payment tracker</h2>
+        </div>
+        <div class="order-grid">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Item(s)</th>
+                        <th>Color</th>
+                        <th>Amount (KES)</th>
+                        <th>Pay method</th>
+                        <th>County</th>
+                        <th>Discount applied</th>
+                        <th>Delivery fee</th>
+                        <th>Total</th>
+                        <th>Payment status</th>
+                        <th>Order status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="order-table-body"></tbody>
+            </table>
+        </div>
+
+        <!-- add order form (with updated order status dropdown) -->
+        <div class="add-order">
+            <h3><i class="fas fa-plus-circle"></i> Add new order (manual)</h3>
+            <div class="add-row-form" id="addOrderForm">
+                <div class="form-group"><label>Order ID</label><input type="text" id="orderId" value="#NK"></div>
+                <div class="form-group"><label>Customer</label><input type="text" id="customerName"></div>
+                <div class="form-group"><label>Item(s)</label><input type="text" id="items" placeholder="e.g. Women blazer"></div>
+                <div class="form-group"><label>Color</label>
+                    <select id="itemColor">
+                        <option value="Black">Black</option>
+                        <option value="White">White</option>
+                        <option value="Red">Red</option>
+                        <option value="Blue">Blue</option>
+                        <option value="Green">Green</option>
+                        <option value="Yellow">Yellow</option>
+                        <option value="Pink">Pink</option>
+                        <option value="Purple">Purple</option>
+                        <option value="Brown">Brown</option>
+                        <option value="Grey">Grey</option>
+                        <option value="Multicolor">Multicolor</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Amount (KES)</label><input type="text" id="amount" oninput="checkDiscountEligibility()"></div>
+                <div class="form-group"><label>Pay method</label>
+                    <select id="paymentMethod">
+                        <option value="Mpesa">Mpesa</option>
+                        <option value="Bank">Bank</option>
+                        <option value="Cash">Cash</option>
+                        <option value="PayPal">PayPal</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>County</label><select id="formCounty" class="county-dropdown" onchange="checkDiscountEligibility()"></select></div>
+                <!-- Discount options (hidden) -->
+                <div id="discountOptions" style="display: none; width:100%;">
+                    <div class="discount-options">
+                        <label><input type="radio" name="discountChoice" value="discount7" checked> 7% discount</label>
+                        <label><input type="radio" name="discountChoice" value="freeDelivery" id="freeDeliveryRadio"> Free delivery (if county ≤65km)</label>
+                    </div>
+                </div>
+                <div class="form-group"><label>Payment status</label>
+                    <select id="paymentStatus">
+                        <option value="paid-mpesa">✅ Paid (Mpesa)</option>
+                        <option value="paid-cash">✅ Paid (Cash)</option>
+                        <option value="paid-bank">✅ Paid (Bank)</option>
+                        <option value="paid-paypal">✅ Paid (PayPal)</option>
+                        <option value="pending">⏳ Pending</option>
+                        <option value="unpaid">⚠️ Unpaid</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Order status</label>
+                    <select id="orderStatus">
+                        <option value="delivered">Delivered</option>
+                        <option value="on transit">On Transit</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+                <button class="btn" id="addOrderBtn"><i class="fas fa-save"></i> Track order</button>
+            </div>
+        </div>
+
+        <!-- reviews -->
+        <div class="reviews-section">
+            <div class="reviews-title">
+                <i class="fas fa-star" style="color:#b5644a;"></i>
+                <span>Customer reviews & ratings</span>
+            </div>
+            <div class="review-form">
+                <div class="rating-stars" id="starRating">
+                    <i class="far fa-star" data-rating="1"></i>
+                    <i class="far fa-star" data-rating="2"></i>
+                    <i class="far fa-star" data-rating="3"></i>
+                    <i class="far fa-star" data-rating="4"></i>
+                    <i class="far fa-star" data-rating="5"></i>
+                </div>
+                <textarea class="review-input" id="reviewText" placeholder="Share your experience with us..." rows="3"></textarea>
+                <button class="btn submit-review" id="submitReviewBtn"><i class="fas fa-paper-plane"></i> Submit review</button>
+            </div>
+            <div id="reviewsList">
+                <div class="review-card">
+                    <p>⭐⭐⭐⭐⭐ <strong>Anne W.</strong> – “Beautiful clothes and fast delivery!”</p>
+                </div>
+                <div class="review-card">
+                    <p>⭐⭐⭐⭐ <strong>Brian K.</strong> – “Good quality, will shop again.”</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- modal for invoice/receipt -->
+        <div id="invoiceModal" class="modal">
+            <div class="modal-content">
+                <h2 id="modalTitle">🧾 Invoice</h2>
+                <div id="modalBody" class="modal-details"></div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button class="close-modal" id="closeModalBtn">Close</button>
+                    <button class="close-modal print-btn" id="printModalBtn"><i class="fas fa-print"></i> Print</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- footer -->
+        <footer>
+            <i class="fas fa-heart" style="color:#b5644a;"></i> ©2026 Thanks for shopping with us, karibu!
+        </footer>
+    </div>
+
+    <script>
+        // Register the datalabels plugin
+        Chart.register(ChartDataLabels);
+
+        // ---------- CHARTS ----------
+        // Order status chart (dynamic, 3 statuses)
+        let orderStatusChart = new Chart(document.getElementById('orderStatusChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Delivered', 'On Transit', 'Pending'],
+                datasets: [{
+                    data: [0, 0, 0],
+                    backgroundColor: ['#1a6e4b', '#b85b26', '#b33f2a']
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: { size: 10 } } },
+                    datalabels: {
+                        color: 'white',
+                        font: { weight: 'bold', size: 12 },
+                        formatter: (value, context) => {
+                            return value + '%';
+                        }
+                    }
+                },
+                maintainAspectRatio: false
+            }
+        });
+
+        // Color popularity chart (static)
+        new Chart(document.getElementById('colorChart'), {
+            type: 'pie',
+            data: {
+                labels: ['Black', 'Blue', 'Pink', 'Brown', 'Others'],
+                datasets: [{
+                    data: [40, 25, 15, 10, 10],
+                    backgroundColor: ['#2f2f2f', '#3c6e8f', '#d14b7a', '#8b5a3c', '#b0a8a0']
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: { size: 10 } } },
+                    datalabels: {
+                        color: 'white',
+                        font: { weight: 'bold', size: 12 },
+                        formatter: (value, context) => {
+                            return value + '%';
+                        }
+                    }
+                },
+                maintainAspectRatio: false
+            }
+        });
+        // Gender chart (static)
+        new Chart(document.getElementById('genderChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Female', 'Male', 'Other'],
+                datasets: [{
+                    data: [55, 40, 5],
+                    backgroundColor: ['#d14b7a', '#3c6e8f', '#8b5a3c']
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: { size: 10 } } },
+                    datalabels: {
+                        color: 'white',
+                        font: { weight: 'bold', size: 12 },
+                        formatter: (value, context) => {
+                            return value + '%';
+                        }
+                    }
+                },
+                maintainAspectRatio: false
+            }
+        });
+
+        // Function to update order status chart from table
+        function updateOrderStatusChart() {
+            const rows = document.querySelectorAll('#order-table-body tr');
+            let delivered = 0, transit = 0, pending = 0;
+            rows.forEach(row => {
+                const statusCell = row.querySelector('td:nth-child(12) .status-badge');
+                if (statusCell) {
+                    const text = statusCell.textContent.trim().toLowerCase();
+                    if (text.includes('delivered')) delivered++;
+                    else if (text.includes('on transit')) transit++;
+                    else if (text.includes('pending')) pending++;
+                }
+            });
+            const total = delivered + transit + pending;
+            if (total === 0) {
+                orderStatusChart.data.datasets[0].data = [0, 0, 0];
+            } else {
+                const deliveredPct = Math.round((delivered / total) * 100);
+                const transitPct = Math.round((transit / total) * 100);
+                const pendingPct = 100 - deliveredPct - transitPct; // ensure sum 100
+                orderStatusChart.data.datasets[0].data = [deliveredPct, transitPct, pendingPct];
+            }
+            orderStatusChart.update();
+        }
+
+        // ---------- AI CHATBOT (smart order concierge) ----------
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+
+        let convState = {
+            step: 'awaiting_name',
+            name: '',
+            item: '',
+            size: '',
+            color: '',
+            payment: '',
+            location: '',
+            date: '',
+            amount: 0
+        };
+
+        function getDeliveryFeeForCounty(county) {
+            if (!county) return 0;
+            if (county === "Nairobi" || county === "Kiambu") return 0;
+            const dist = countyDistances[county] || 350;
+            return Math.min(dist, 1000);
+        }
+
+        function addMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `chat-message ${sender}-message`;
+            msgDiv.innerHTML = `<div class="bubble">${text}</div>`;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function createOrderFromConversation() {
+            const orderId = '#NK' + Math.floor(Math.random() * 9000 + 1000);
+            const customer = convState.name;
+            const items = convState.item + (convState.size ? ` (Size: ${convState.size})` : '');
+            const color = convState.color;
+            const paymentMethod = convState.payment;
+            const county = convState.location;
+            const amount = '0'; // placeholder
+            const paymentStatus = 'pending';
+            const orderStatus = 'pending'; // default
+            const discountChoice = 'none';
+
+            const newRow = createRowFromArray(orderId, customer, items, color, amount, paymentMethod, county, paymentStatus, orderStatus, 'processing', discountChoice);
+            document.getElementById('order-table-body').prepend(newRow);
+            updateOrderStatusChart();
+
+            const deliveryFee = getDeliveryFeeForCounty(county);
+            const summary = `${customer} from ${county} has ordered ${color} ${items}, expects delivery by ${convState.date}. Payment method: ${paymentMethod}. Delivery fee: KES ${deliveryFee}. Check availability and advise accordingly.`;
+            addMessage(`✅ Order placed! Summary sent to Nicole: “${summary}”`, 'bot');
+
+            setTimeout(() => {
+                convState = {
+                    step: 'awaiting_name',
+                    name: '',
+                    item: '',
+                    size: '',
+                    color: '',
+                    payment: '',
+                    location: '',
+                    date: '',
+                    amount: 0
+                };
+                addMessage('👋 Hi again! Welcome to Nicole Boutique ❤️ “Style that delivers, everywhere” How may I help you today? Please tell me your name to start.', 'bot');
+            }, 2000);
+        }
+
+        function processUserInput(userInput) {
+            const lower = userInput.trim();
+            if (lower === '') return;
+
+            if (lower.match(/^(hi|hello|hey|habari|hi there)/i) && convState.step !== 'awaiting_name') {
+                addMessage('Would you like to start a new order? (Please say "yes" to restart or continue with your current order.)', 'bot');
+                convState = {
+                    step: 'awaiting_name',
+                    name: '',
+                    item: '',
+                    size: '',
+                    color: '',
+                    payment: '',
+                    location: '',
+                    date: '',
+                    amount: 0
+                };
+                addMessage('Let\'s start fresh. Please tell me your name.', 'bot');
+                return;
+            }
+
+            if (convState.step === 'awaiting_name') {
+                convState.name = userInput;
+                convState.step = 'awaiting_item';
+                addMessage(`Nice to meet you, ${userInput}! What item are you looking for? (e.g., black t-shirt, linen trousers, khaki pants)`, 'bot');
+                return;
+            }
+
+            if (convState.step === 'awaiting_item') {
+                convState.item = userInput;
+                convState.step = 'awaiting_size';
+                addMessage(`Great choice! What size do you need? (e.g., S, M, L, XL, or specific measurements) If you're unsure, just say "unsure" and I'll recommend.`, 'bot');
+                return;
+            }
+
+            if (convState.step === 'awaiting_size') {
+                convState.size = userInput;
+                convState.step = 'awaiting_color';
+                addMessage(`Thanks. Now, what color would you like? (If you need suggestions, just say "recommend" and I'll help you pick based on trends.)`, 'bot');
+                return;
+            }
+
+            if (convState.step === 'awaiting_color') {
+                if (userInput.toLowerCase().includes('recommend')) {
+                    addMessage('Our most popular colors right now are: **Black** (versatile), **Blue** (classic), **Pink** (trendy), and **Brown** (earthy). Which one appeals to you?', 'bot');
+                    return;
+                }
+                convState.color = userInput;
+                convState.step = 'awaiting_payment';
+                addMessage('Perfect! How would you like to pay? (Mpesa, Bank transfer, Cash on delivery, PayPal)', 'bot');
+                return;
+            }
+
+            if (convState.step === 'awaiting_payment') {
+                convState.payment = userInput;
+                convState.step = 'awaiting_location';
+                addMessage(`Which county are you located in? (e.g., Nairobi, Mombasa, Kiambu) This helps us calculate delivery fee.`, 'bot');
+                return;
+            }
+
+            if (convState.step === 'awaiting_location') {
+                const fee = getDeliveryFeeForCounty(userInput);
+                convState.location = userInput;
+                convState.step = 'awaiting_date';
+                addMessage(`Thanks! The estimated delivery fee to ${userInput} is **KES ${fee}**. Now, when would you like the item to be shipped? (e.g., 20th January 2027)`, 'bot');
+                return;
+            }
+
+            if (convState.step === 'awaiting_date') {
+                convState.date = userInput;
+                const fee = getDeliveryFeeForCounty(convState.location);
+                const summary = `Please confirm your order:\nName: ${convState.name}\nItem: ${convState.item}\nSize: ${convState.size}\nColor: ${convState.color}\nPayment: ${convState.payment}\nLocation: ${convState.location}\nDelivery date: ${convState.date}\nDelivery fee: KES ${fee}\n\nType "yes" to place order, or "no" to restart.`;
+                addMessage(summary, 'bot');
+                convState.step = 'awaiting_confirmation';
+                return;
+            }
+
+            if (convState.step === 'awaiting_confirmation') {
+                if (userInput.toLowerCase() === 'yes' || userInput.toLowerCase() === 'y') {
+                    createOrderFromConversation();
+                } else {
+                    addMessage('Okay, let\'s start over. Please tell me your name.', 'bot');
+                    convState = {
+                        step: 'awaiting_name',
+                        name: '',
+                        item: '',
+                        size: '',
+                        color: '',
+                        payment: '',
+                        location: '',
+                        date: '',
+                        amount: 0
+                    };
+                }
+                return;
+            }
+
+            addMessage('I’m here to help you place an order. Just tell me your name to start!', 'bot');
+        }
+
+        window.sendMessage = function() {
+            const text = chatInput.value.trim();
+            if (text === '') return;
+            addMessage(text, 'user');
+            chatInput.value = '';
+            setTimeout(() => {
+                processUserInput(text);
+            }, 500);
+        };
+
+        // ---------- COUNTY DISTANCE AND DISCOUNT ----------
+        const countyDistances = {
+            "Nairobi": 0, "Kiambu": 0, "Murang'a": 85, "Nyandarua": 150, "Nyeri": 150,
+            "Kirinyaga": 100, "Embu": 120, "Meru": 230, "Tharaka Nithi": 200,
+            "Machakos": 64, "Kitui": 160, "Makueni": 130, "Kajiado": 80,
+            "Narok": 140, "Trans Nzoia": 380, "Uasin Gishu": 320, "Elgeyo Marakwet": 300,
+            "Nandi": 300, "Baringo": 280, "Laikipia": 200, "Nakuru": 160,
+            "Kericho": 260, "Bomet": 300, "Kakamega": 360, "Vihiga": 340,
+            "Bungoma": 400, "Busia": 450, "Siaya": 350, "Kisumu": 350,
+            "Homa Bay": 380, "Migori": 400, "Kisii": 320, "Nyamira": 310,
+            "Mandera": 900, "Wajir": 700, "Garissa": 350, "Tana River": 300,
+            "Lamu": 450, "Kilifi": 500, "Mombasa": 480, "Kwale": 470,
+            "Taita Taveta": 300, "Samburu": 300, "Turkana": 600, "Marsabit": 600,
+            "Isiolo": 280, "West Pokot": 400
+        };
+        const counties = Object.keys(countyDistances).sort();
+
+        function getDeliveryFee(county) {
+            if (!county) return 0;
+            if (county === "Nairobi" || county === "Kiambu") return 0;
+            const dist = countyDistances[county] || 350;
+            return Math.min(dist, 1000);
+        }
+        function isNearCounty(county) {
+            if (!county) return false;
+            return (countyDistances[county] || 999) <= 65;
+        }
+
+        const countySelectMain = document.getElementById('countySelect');
+        const countySelectForm = document.getElementById('formCounty');
+        counties.forEach(c => {
+            countySelectMain.add(new Option(c, c));
+            countySelectForm.add(new Option(c, c));
+        });
+        countySelectMain.value = "Nairobi";
+        countySelectForm.value = "Kiambu";
+
+        function updateMainFee() {
+            document.getElementById('deliveryFeeDisplay').innerHTML = `KES ${getDeliveryFee(countySelectMain.value)}`;
+        }
+        countySelectMain.addEventListener('change', updateMainFee);
+        updateMainFee();
+
+        window.checkDiscountEligibility = function() {
+            const amountInput = document.getElementById('amount').value;
+            const amount = parseFloat(amountInput.replace(/,/g, '')) || 0;
+            const discountDiv = document.getElementById('discountOptions');
+            const county = document.getElementById('formCounty').value;
+            const freeRadio = document.getElementById('freeDeliveryRadio');
+            if (amount >= 10000) {
+                discountDiv.style.display = 'block';
+                if (isNearCounty(county)) {
+                    freeRadio.disabled = false;
+                    freeRadio.nextSibling.textContent = ' Free delivery (eligible)';
+                } else {
+                    freeRadio.disabled = true;
+                    freeRadio.checked = false;
+                    freeRadio.nextSibling.textContent = ' Free delivery (not eligible, >65km)';
+                    document.querySelector('input[name="discountChoice"][value="discount7"]').checked = true;
+                }
+            } else {
+                discountDiv.style.display = 'none';
+            }
+        };
+
+        // ---------- POPULATE PRODUCT LISTS (with descriptions) ----------
+        const products = {
+            men: {
+                clothes: ["T-shirts (plain, print)", "Polo shirts", "Formal shirts", "Khaki pants", "Jeans (slim, regular)", "Chinos", "Shorts (cargo, casual)", "Sweatpants", "Hoodies", "Jackets (denim, leather)", "Suits (2-piece, 3-piece)", "Blazers", "Sweaters / knitwear", "Tracksuits", "Underwear (boxers, briefs)"],
+                shoes: ["Formal leather shoes", "Loafers", "Sneakers (canvas, leather)", "Running shoes", "Sandals / slides", "Boots (ankle, combat)", "Slippers (indoor/outdoor)"],
+                socks: ["Ankle socks", "Crew socks", "Dress socks", "Sports socks", "Wool / thermal socks"]
+            },
+            women: {
+                clothes: ["Tops (crop, casual)", "Blouses", "T-shirts & vests", "Jeans (skinny, bootcut)", "Trousers / palazzos", "Leggings", "Skirts (mini, midi, maxi)", "Dresses (casual, evening)", "Jumpsuits / rompers", "Jackets & blazers", "Cardigans & knitwear", "Sportswear (yoga sets)", "Lingerie & innerwear", "Nightwear / pyjamas"],
+                shoes: ["Heels (pumps, stilettos)", "Wedges", "Flats / ballerinas", "Sandals (flat, heeled)", "Sneakers / trainers", "Boots (ankle, knee-high)", "Slippers / slides", "Formal office shoes"],
+                socks: ["No-show socks", "Ankle socks", "Knee-high socks", "Sheer / patterned socks", "Sport / trainer socks"]
+            },
+            kids: {
+                clothes: ["Bodysuits (baby)", "T-shirts & tops", "Shirts (casual, formal)", "Jeans / trousers", "Leggings (girls)", "Shorts", "Skirts & dresses", "Hoodies / sweatshirts", "Jackets / coats", "School uniforms", "Pyjamas / nightwear", "Traditional wear"],
+                shoes: ["Sneakers (velcro, lace)", "Sandals (open, closed)", "School shoes", "Boots / rain boots", "Slippers / flip-flops", "First walkers (toddler)"],
+                socks: ["Baby socks (non-slip)", "Ankle socks (all sizes)", "Knee-high / school socks", "Patterned / character socks", "Sports socks"]
+            },
+            unisex: {
+                clothes: ["Basic t-shirts (all sizes)", "Oversized hoodies", "Sweatpants / joggers", "Jeans (unisex cuts)", "Shorts (unisex)", "Jackets (denim, bomber)", "Tracksuits / matching sets", "Caps / hats (accessories)", "Scarves / gloves (winter)"],
+                shoes: ["Sneakers (unisex styles)", "Slides / sandals", "Canvas shoes (like Converse)", "Loafers / unisex casual", "Flip-flops"],
+                socks: ["Multipack casual socks", "Sports socks (unisex)", "Novelty / printed socks", "Thermal / hiking socks"]
+            }
+        };
+
+        function createProductLi(category, subcategory, itemName) {
+            const li = document.createElement('li');
+            li.innerHTML = `<i class="fas fa-tshirt"></i> ${itemName}`;
+            
+            let description = "Perfect for everyday wear. Comfortable and stylish.";
+            if (itemName.toLowerCase().includes('khaki')) description = "Khaki pants are versatile – perfect for both casual and semi-formal occasions. Durable and breathable.";
+            else if (itemName.toLowerCase().includes('jeans')) description = "Our jeans are made from quality denim that molds to your body for a perfect fit. Ideal for any casual outing.";
+            else if (itemName.toLowerCase().includes('tshirt') || itemName.toLowerCase().includes('t-shirt')) description = "Soft, breathable cotton t-shirt – a wardrobe essential. Easy to pair with anything.";
+            else if (itemName.toLowerCase().includes('dress')) description = "Elegant and comfortable, this dress is perfect for parties or daily wear. Flattering fit.";
+            else if (itemName.toLowerCase().includes('sneaker')) description = "Lightweight and cushioned sneakers – great for walking or sports. Trendy design.";
+            else if (itemName.toLowerCase().includes('sock')) description = "Soft, durable socks that keep your feet comfortable all day. Available in various lengths.";
+            li.setAttribute('title', description);
+            
+            const message = `Hello Nicole, I'm interested in ${itemName} (${category} - ${subcategory}). Please share price and available colors/images.`;
+            const url = `https://wa.me/254748829439?text=${encodeURIComponent(message)}`;
+            li.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.open(url, '_blank');
+            });
+            li.style.cursor = 'pointer';
+            return li;
+        }
+
+        // Populate all lists (abbreviated for space)
+        document.getElementById('men-clothes-list').append(...products.men.clothes.map(i => createProductLi('Men', 'Clothes', i)));
+        document.getElementById('men-shoes-list').append(...products.men.shoes.map(i => createProductLi('Men', 'Shoes', i)));
+        document.getElementById('men-socks-list').append(...products.men.socks.map(i => createProductLi('Men', 'Socks', i)));
+        document.getElementById('women-clothes-list').append(...products.women.clothes.map(i => createProductLi('Women', 'Clothes', i)));
+        document.getElementById('women-shoes-list').append(...products.women.shoes.map(i => createProductLi('Women', 'Shoes', i)));
+        document.getElementById('women-socks-list').append(...products.women.socks.map(i => createProductLi('Women', 'Socks', i)));
+        document.getElementById('kids-clothes-list').append(...products.kids.clothes.map(i => createProductLi('Children', 'Clothes', i)));
+        document.getElementById('kids-shoes-list').append(...products.kids.shoes.map(i => createProductLi('Children', 'Shoes', i)));
+        document.getElementById('kids-socks-list').append(...products.kids.socks.map(i => createProductLi('Children', 'Socks', i)));
+        document.getElementById('unisex-clothes-list').append(...products.unisex.clothes.map(i => createProductLi('Unisex', 'Clothes', i)));
+        document.getElementById('unisex-shoes-list').append(...products.unisex.shoes.map(i => createProductLi('Unisex', 'Shoes', i)));
+        document.getElementById('unisex-socks-list').append(...products.unisex.socks.map(i => createProductLi('Unisex', 'Socks', i)));
+
+        // ---------- order table management ----------
+        const tbody = document.getElementById('order-table-body');
+        const addBtn = document.getElementById('addOrderBtn');
+        const modal = document.getElementById('invoiceModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const printBtn = document.getElementById('printModalBtn');
+
+        function calculateFinal(baseAmount, county, discountChoice) {
+            const baseNum = parseInt(String(baseAmount).replace(/,/g,''));
+            let delivery = getDeliveryFee(county);
+            let discountDesc = 'None';
+            let finalBase = baseNum;
+            if (baseNum >= 10000) {
+                if (discountChoice === 'discount7') {
+                    finalBase = baseNum * 0.93;
+                    discountDesc = '7% off';
+                } else if (discountChoice === 'freeDelivery' && isNearCounty(county)) {
+                    delivery = 0;
+                    discountDesc = 'Free delivery';
+                }
+            }
+            const total = finalBase + delivery;
+            return { finalBase, delivery, total, discountDesc };
+        }
+
+        function createRowFromArray(orderId, customer, items, color, baseAmount, paymentMethod, county, paymentStatusRaw, orderStatusRaw, deliveryRaw, discountChoice = 'none') {
+            const tr = document.createElement('tr');
+            const { finalBase, delivery, total, discountDesc } = calculateFinal(baseAmount, county, discountChoice);
+
+            const tdId = document.createElement('td'); tdId.innerHTML = `<span class="order-id">${orderId}</span>`; tr.appendChild(tdId);
+            const tdCust = document.createElement('td'); tdCust.textContent = customer; tr.appendChild(tdCust);
+            const tdItems = document.createElement('td'); tdItems.textContent = items; tr.appendChild(tdItems);
+            const tdColor = document.createElement('td'); tdColor.textContent = color; tr.appendChild(tdColor);
+            const tdAmt = document.createElement('td'); tdAmt.className = 'amount'; tdAmt.textContent = baseAmount; tr.appendChild(tdAmt);
+            const tdPayMethod = document.createElement('td'); 
+            tdPayMethod.innerHTML = `<span class="payment-method-badge">${paymentMethod}</span>`;
+            tr.appendChild(tdPayMethod);
+            const tdCounty = document.createElement('td'); tdCounty.textContent = county; tr.appendChild(tdCounty);
+            const tdDiscount = document.createElement('td'); tdDiscount.textContent = discountDesc; tr.appendChild(tdDiscount);
+            const tdFee = document.createElement('td'); tdFee.textContent = `KES ${delivery}`; tr.appendChild(tdFee);
+            const tdTotal = document.createElement('td'); tdTotal.innerHTML = `<strong>KES ${total.toLocaleString('en-KE')}</strong>`; tr.appendChild(tdTotal);
+
+            const tdPayStatus = document.createElement('td'); tdPayStatus.className = 'payment-track';
+            let payIcon = '';
+            if (paymentStatusRaw === 'paid-mpesa') payIcon = '<i class="fas fa-check-circle" style="color:#1f9e6f;"></i> Mpesa';
+            else if (paymentStatusRaw === 'paid-cash') payIcon = '<i class="fas fa-check-circle" style="color:#1f9e6f;"></i> Cash';
+            else if (paymentStatusRaw === 'paid-bank') payIcon = '<i class="fas fa-check-circle" style="color:#1f9e6f;"></i> Bank';
+            else if (paymentStatusRaw === 'paid-paypal') payIcon = '<i class="fas fa-check-circle" style="color:#1f9e6f;"></i> PayPal';
+            else if (paymentStatusRaw === 'pending') payIcon = '<i class="fas fa-clock" style="color:#c09b2e;"></i> Pending';
+            else payIcon = '<i class="fas fa-exclamation-triangle" style="color:#c95b2b;"></i> Unpaid';
+            tdPayStatus.innerHTML = payIcon; tr.appendChild(tdPayStatus);
+
+            const tdOrdStatus = document.createElement('td');
+            let statusClass = 'status-badge ';
+            let statusText = orderStatusRaw;
+            if (orderStatusRaw === 'delivered') { statusClass += 'status-delivered'; statusText = 'Delivered'; }
+            else if (orderStatusRaw === 'on transit') { statusClass += 'status-transit'; statusText = 'On Transit'; }
+            else { statusClass += 'status-pending'; statusText = 'Pending'; }
+            tdOrdStatus.innerHTML = `<span class="${statusClass}">${statusText}</span>`; tr.appendChild(tdOrdStatus);
+
+            const tdAct = document.createElement('td'); tdAct.className = 'action-buttons';
+            const invBtn = document.createElement('button'); invBtn.className = 'icon-btn'; invBtn.innerHTML = '<i class="fas fa-file-invoice"></i> Inv';
+            const recBtn = document.createElement('button'); recBtn.className = 'icon-btn'; recBtn.innerHTML = '<i class="fas fa-receipt"></i> Rec';
+            const delBtn = document.createElement('button'); delBtn.className = 'icon-btn delete-btn'; delBtn.innerHTML = '<i class="fas fa-trash-alt"></i> Del';
+
+            [invBtn, recBtn].forEach(btn => {
+                btn.setAttribute('data-orderid', orderId);
+                btn.setAttribute('data-customer', customer);
+                btn.setAttribute('data-items', items);
+                btn.setAttribute('data-color', color);
+                btn.setAttribute('data-amount', total.toLocaleString('en-KE'));
+                btn.setAttribute('data-payment-method', paymentMethod);
+                btn.setAttribute('data-payment-status', paymentStatusRaw);
+                btn.setAttribute('data-order-status', orderStatusRaw);
+                btn.setAttribute('data-county', county);
+            });
+
+            if (paymentStatusRaw === 'unpaid' || paymentStatusRaw === 'pending') {
+                invBtn.style.opacity = '0.6'; recBtn.style.opacity = '0.6';
+            }
+
+            invBtn.addEventListener('click', (e) => { e.preventDefault(); showInvoiceOrReceipt(invBtn.dataset, 'invoice'); });
+            recBtn.addEventListener('click', (e) => { e.preventDefault(); showInvoiceOrReceipt(recBtn.dataset, 'receipt'); });
+            delBtn.addEventListener('click', (e) => { 
+                e.preventDefault(); 
+                if (confirm(`Delete order ${orderId}?`)) {
+                    tr.remove();
+                    updateOrderStatusChart();
+                }
+            });
+
+            tdAct.appendChild(invBtn); tdAct.appendChild(recBtn); tdAct.appendChild(delBtn);
+            tr.appendChild(tdAct);
+            return tr;
+        }
+
+        function showInvoiceOrReceipt(data, type) {
+            const title = (type === 'invoice') ? '🧾 INVOICE' : '🧾 PAYMENT RECEIPT';
+            const isPaid = data.paymentStatus && (data.paymentStatus.startsWith('paid-') || data.paymentStatus === 'paid'); 
+            const paidText = data.paymentStatus === 'paid-mpesa' ? 'Mpesa' : data.paymentStatus === 'paid-cash' ? 'Cash' : data.paymentStatus === 'paid-bank' ? 'Bank' : data.paymentStatus === 'paid-paypal' ? 'PayPal' : 'Not paid';
+            let extra = (!isPaid && type === 'invoice') ? '<p style="color:#b33f2a;"><i class="fas fa-exclamation-triangle"></i> Payment pending — proforma</p>' : '';
+            extra += (!isPaid && type === 'receipt') ? '<p style="color:#b33f2a;">Receipt after payment</p>' : '';
+            const dateStr = new Date().toLocaleDateString('en-KE');
+            const bodyHtml = `
+                <p><strong>Order:</strong> ${data.orderid}</p><p><strong>Customer:</strong> ${data.customer}</p>
+                <p><strong>Item(s):</strong> ${data.items}</p><p><strong>Color:</strong> ${data.color}</p>
+                <p><strong>Total (inc delivery):</strong> KES ${data.amount}</p>
+                <p><strong>Payment method:</strong> ${data.paymentMethod}</p>
+                <p><strong>County:</strong> ${data.county}</p><p><strong>Payment status:</strong> ${paidText}</p>
+                <p><strong>Date:</strong> ${dateStr}</p><p><strong>Order status:</strong> ${data.orderStatus}</p>
+                <p style="border-top:2px dashed #e3b7a4;padding-top:0.8rem;"><i class="fas fa-store"></i> Nicole 😁 boutique · Juja · 0748 829439</p>
+                ${extra}`;
+            modalTitle.innerText = title;
+            modalBody.innerHTML = bodyHtml;
+            modal.style.display = 'flex';
+        }
+
+        closeBtn.addEventListener('click', () => modal.style.display = 'none');
+        printBtn.addEventListener('click', () => {
+            let win = window.open('', '', 'width=600,height=600');
+            win.document.write('<html><head><title>'+modalTitle.innerText+'</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"><style>body{font-family:Inter;padding:2rem;}</style></head><body>');
+            win.document.write('<h2>'+modalTitle.innerText+'</h2>'+modalBody.innerHTML);
+            win.document.write('</body></html>');
+            win.print();
+        });
+        window.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+
+        addBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            let orderId = document.getElementById('orderId').value.trim();
+            const customer = document.getElementById('customerName').value.trim();
+            const items = document.getElementById('items').value.trim();
+            const color = document.getElementById('itemColor').value;
+            let amount = document.getElementById('amount').value.trim();
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const county = document.getElementById('formCounty').value;
+            const paymentStatus = document.getElementById('paymentStatus').value;
+            const orderStatus = document.getElementById('orderStatus').value;
+
+            if (!orderId || !customer || !items || !amount) { alert('Please fill all fields'); return; }
+            if (!orderId.startsWith('#')) orderId = '#' + orderId;
+            if (!isNaN(amount)) { let num = parseFloat(amount).toFixed(0); amount = Number(num).toLocaleString('en-KE'); }
+
+            let discountChoice = 'none';
+            const discountDiv = document.getElementById('discountOptions');
+            if (discountDiv.style.display === 'block') {
+                const selected = document.querySelector('input[name="discountChoice"]:checked');
+                if (selected) discountChoice = selected.value;
+            }
+
+            const newRow = createRowFromArray(orderId, customer, items, color, amount, paymentMethod, county, paymentStatus, orderStatus, 'processing', discountChoice);
+            tbody.prepend(newRow);
+            updateOrderStatusChart();
+
+            document.getElementById('orderId').value = '#NK'; document.getElementById('customerName').value = '';
+            document.getElementById('items').value = ''; document.getElementById('amount').value = '';
+            document.getElementById('paymentStatus').value = 'paid-mpesa'; document.getElementById('orderStatus').value = 'pending';
+            document.getElementById('discountOptions').style.display = 'none';
+        });
+
+        // Sample orders with new statuses
+        const sample = [
+            ['#NK1003', 'Anne W.', 'Women blazer set', 'Black', '3,850', 'Mpesa', 'Nairobi', 'paid-mpesa', 'delivered', 'shipped', 'none'],
+            ['#NK1127', 'Brian K.', 'Khaki pants+shirt', 'Brown', '2,990', 'Bank', 'Murang\'a', 'pending', 'on transit', 'pending', 'none'],
+            ['#NK0992', 'Faith M.', '2x official dress', 'Blue', '12,000', 'Cash', 'Kiambu', 'paid-cash', 'delivered', 'delivered', 'discount7'],
+            ['#NK1145', 'James N.', 'Shoes, jeans', 'Black', '15,000', 'PayPal', 'Mombasa', 'paid-paypal', 'on transit', 'shipped', 'freeDelivery'],
+            ['#NK1018', 'Lucy G.', 'Trousers, top', 'Pink', '3,200', 'Mpesa', 'Mandera', 'unpaid', 'pending', 'pending', 'none']
+        ];
+        sample.forEach(arr => {
+            const row = createRowFromArray(arr[0], arr[1], arr[2], arr[3], arr[4], arr[5], arr[6], arr[7], arr[8], arr[9], arr[10]);
+            tbody.appendChild(row);
+        });
+        updateOrderStatusChart();
+
+        // ---------- REVIEW STARS ----------
+        const stars = document.querySelectorAll('#starRating i');
+        let currentRating = 0;
+        stars.forEach(star => {
+            star.addEventListener('mouseover', function() {
+                const rating = this.dataset.rating;
+                stars.forEach(s => {
+                    if (s.dataset.rating <= rating) {
+                        s.classList.remove('far');
+                        s.classList.add('fas');
+                    } else {
+                        s.classList.remove('fas');
+                        s.classList.add('far');
+                    }
+                });
+            });
+            star.addEventListener('mouseout', function() {
+                stars.forEach(s => {
+                    if (s.dataset.rating <= currentRating) {
+                        s.classList.remove('far');
+                        s.classList.add('fas');
+                    } else {
+                        s.classList.remove('fas');
+                        s.classList.add('far');
+                    }
+                });
+            });
+            star.addEventListener('click', function() {
+                currentRating = this.dataset.rating;
+                stars.forEach(s => {
+                    if (s.dataset.rating <= currentRating) {
+                        s.classList.remove('far');
+                        s.classList.add('fas');
+                    } else {
+                        s.classList.remove('fas');
+                        s.classList.add('far');
+                    }
+                });
+            });
+        });
+
+        document.getElementById('submitReviewBtn').addEventListener('click', function() {
+            const reviewText = document.getElementById('reviewText').value.trim();
+            if (currentRating === 0) {
+                alert('Please select a rating.');
+                return;
+            }
+            if (reviewText === '') {
+                alert('Please write a review.');
+                return;
+            }
+            const reviewsList = document.getElementById('reviewsList');
+            const newReview = document.createElement('div');
+            newReview.className = 'review-card';
+            newReview.innerHTML = `<p>${'⭐'.repeat(currentRating)} <strong>You</strong> – “${reviewText}”</p>`;
+            reviewsList.prepend(newReview);
+            document.getElementById('reviewText').value = '';
+            currentRating = 0;
+            stars.forEach(s => {
+                s.classList.remove('fas');
+                s.classList.add('far');
+            });
+        });
+    </script>
+</body>
+</html>
